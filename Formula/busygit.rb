@@ -1,12 +1,13 @@
 class Busygit < Formula
   desc "Terminal Git client for people juggling many branches at once"
   homepage "https://github.com/yebali/busygit"
-  url "https://github.com/yebali/busygit/archive/refs/tags/v0.0.6.tar.gz"
-  sha256 "4f94ae9eee6cddcde48d804700bf7aa2629d1105b2393af5f38d6b171d2c06e0"
+  url "https://github.com/yebali/busygit/archive/refs/tags/v0.0.7.tar.gz"
+  version "0.0.7"
+  sha256 "374df0039aa2327677c7c17b7de00ac8f99b171f18f871db685464e80190589c"
   license "MIT"
 
   depends_on "go" => :build
-  depends_on :macos
+  depends_on "git"
 
   def install
     system "go", "build", *std_go_args(ldflags: "-s -w")
@@ -14,12 +15,15 @@ class Busygit < Formula
 
   def caveats
     <<~EOS
-      To follow busygit into the worktree you switched to, add to ~/.zshrc:
-        eval "$(busygit shell-init zsh)"
+      To follow busygit into the selected worktree on exit, add the matching shell hook:
+        ~/.zshrc: eval "$(busygit shell-init zsh)"
+        ~/.bashrc: eval "$(busygit shell-init bash)"
     EOS
   end
 
   test do
-    assert_match "BUSYGIT_CD_FILE", shell_output("#{bin}/busygit shell-init zsh")
+    %w[bash zsh].each do |shell|
+      assert_match "BUSYGIT_CD_FILE", shell_output("#{bin}/busygit shell-init #{shell}")
+    end
   end
 end
