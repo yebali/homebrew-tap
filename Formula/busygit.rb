@@ -3,7 +3,7 @@ class Busygit < Formula
   homepage "https://github.com/yebali/busygit"
   url "https://github.com/yebali/busygit/archive/refs/tags/v0.0.10.tar.gz"
   version "0.0.10"
-  sha256 "ebb0e0cb90f188e133deb1cc17406c547d2df786337e2128cfef3ca646621e0e"
+  sha256 "69f14d8c7dbf31f6ad8401cb1d15bcdde519c983970fa45b5e34995d7cdfa1e2"
   license "MIT"
 
   depends_on "go" => :build
