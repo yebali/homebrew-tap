@@ -1,9 +1,9 @@
 class Busygit < Formula
   desc "Terminal Git client for people juggling many branches at once"
   homepage "https://github.com/yebali/busygit"
-  url "https://github.com/yebali/busygit/archive/refs/tags/v0.0.8.tar.gz"
-  version "0.0.8"
-  sha256 "eb425eaf2d82f817f02efe335fdd8f37d27d65ac114d2f35f9e5db3cfaa77aed"
+  url "https://github.com/yebali/busygit/archive/refs/tags/v0.0.9.tar.gz"
+  version "0.0.9"
+  sha256 "b4d51ff6d3e918a8995004abdb8b61273ff3bd57cc7dd47aee205482bb4f859f"
   license "MIT"
 
   depends_on "go" => :build
